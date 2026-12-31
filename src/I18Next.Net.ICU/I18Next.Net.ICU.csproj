@@ -5,7 +5,7 @@
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     </PropertyGroup>
     <ItemGroup>
-        <PackageReference Include="MessageFormat" Version="3.0.0"/>
+        <PackageReference Include="MessageFormat" Version="3.0.1"/>
     </ItemGroup>
     <ItemGroup>
         <ProjectReference Include="..\I18Next.Net\I18Next.Net.csproj"/>

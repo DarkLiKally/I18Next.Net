@@ -7,10 +7,11 @@
     </PropertyGroup>
     <ItemGroup>
         <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
+        <PackageReference Include="System.Text.Json" Version="10.0.16" />
         <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0" />
         <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.14.0" />
         <PackageReference Include="Shouldly" Version="4.3.0" />
-        <PackageReference Include="xunit.v3" Version="4.0.2" />
+        <PackageReference Include="xunit.v3" Version="4.0.4" />
     </ItemGroup>
     <ItemGroup>
         <ProjectReference Include="..\..\src\I18Next.Net\I18Next.Net.csproj" />

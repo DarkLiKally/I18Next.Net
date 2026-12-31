@@ -20,7 +20,7 @@
     </ItemGroup>
 
     <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0'))">
-      <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.12" />
+      <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.16" />
     </ItemGroup>
 
     <ItemGroup>

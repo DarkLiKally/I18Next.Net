@@ -7,11 +7,12 @@
         <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     </PropertyGroup>
     <ItemGroup>
-        <PackageReference Include="Avalonia.Headless" Version="12.1.4" />
-        <PackageReference Include="Avalonia.Markup.Xaml.Loader" Version="12.1.4" />
+        <PackageReference Include="Avalonia.Headless" Version="12.2.2" />
+        <PackageReference Include="Avalonia.Markup.Xaml.Loader" Version="12.2.2" />
         <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
+        <PackageReference Include="System.Text.Json" Version="10.0.16" />
         <PackageReference Include="Shouldly" Version="4.3.0" />
-        <PackageReference Include="xunit.v3" Version="4.0.2" />
+        <PackageReference Include="xunit.v3" Version="4.0.4" />
     </ItemGroup>
     <ItemGroup>
         <ProjectReference Include="..\..\src\I18Next.Net.Avalonia\I18Next.Net.Avalonia.csproj" />

@@ -7,7 +7,10 @@
     </PropertyGroup>
 
     <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
-      <PackageReference Include="Microsoft.AspNetCore.Mvc.Localization" Version="2.3.13" />
+      <PackageReference Include="Microsoft.AspNetCore.Mvc.Localization" Version="2.3.15" />
+      <PackageReference Include="Microsoft.AspNetCore.Mvc.Core" Version="2.3.15" />
+      <PackageReference Include="Microsoft.AspNetCore.Mvc.Formatters.Json" Version="2.3.15" />
+      <PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="2.3.15" />
     </ItemGroup>
 
     <ItemGroup Condition="'$(TargetFramework)' != 'netstandard2.0'">
