@@ -20,7 +20,7 @@ namespace I18Next.Net.DataAnnotations;
 public static class I18NextBuilderExtensions
 {
     /// <summary>
-    ///     Registers the <see cref="I18NextValidationLocalizer" /> and the <see cref="I18NextValidator" />. On .NET 10 the
+    ///     Registers the <see cref="I18NextValidationLocalizer" /> and the <see cref="I18NextValidator" />. On .NET 10 and later the
     ///     validation messages of minimal APIs registered with <c>AddValidation</c> are translated too.
     /// </summary>
     /// <param name="builder">The I18Next builder.</param>
@@ -31,7 +31,7 @@ public static class I18NextBuilderExtensions
     }
 
     /// <summary>
-    ///     Registers the <see cref="I18NextValidationLocalizer" /> and the <see cref="I18NextValidator" />. On .NET 10 the
+    ///     Registers the <see cref="I18NextValidationLocalizer" /> and the <see cref="I18NextValidator" />. On .NET 10 and later the
     ///     validation messages of minimal APIs registered with <c>AddValidation</c> are translated too.
     /// </summary>
     /// <param name="builder">The I18Next builder.</param>
