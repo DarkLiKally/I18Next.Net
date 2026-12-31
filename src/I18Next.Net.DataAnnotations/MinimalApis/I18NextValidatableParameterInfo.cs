@@ -69,19 +69,25 @@ internal sealed class I18NextValidatableParameterInfo(IValidatableInfo validatab
         }
     }
 
+    private ValidationAttribute FindAttribute(List<(ValidationAttribute Attribute, object Value)> candidates, ValidationError error, object value,
+        string displayName)
+    {
+        var validationContext = new ValidationContext(error.Container ?? value ?? _parameterInfo) { DisplayName = displayName, MemberName = error.Name };
+
+        return candidates.FirstOrDefault(c => ProducesMessage(c.Attribute, c.Value, validationContext, error.ErrorMessage)).Attribute;
+    }
+
     private ValidationError TranslateError(ValidationError error, object value)
     {
         var member = error.Container == null ? null : Members.GetOrAdd((error.Container.GetType(), error.Name), CreateMember);
         var displayAttribute = member == null ? _parameterInfo.GetCustomAttribute<DisplayAttribute>() : member.DisplayAttribute;
         var displayName = displayAttribute?.GetName() ?? error.Name;
-        var validationContext = new ValidationContext(error.Container ?? value ?? _parameterInfo) { DisplayName = displayName, MemberName = error.Name };
-        var attribute = GetCandidates(error.Container, member, _parameterAttributes.Value, value)
-            .FirstOrDefault(c => ProducesMessage(c.Attribute, c.Value, validationContext, error.ErrorMessage)).Attribute;
+        var translatedDisplayName = _localizer.GetDisplayName(member?.DisplayName ?? displayName);
+        var candidates = GetCandidates(error.Container, member, _parameterAttributes.Value, value).ToList();
+        var attribute = FindAttribute(candidates, error, value, displayName) ?? FindAttribute(candidates, error, value, translatedDisplayName);
 
         if (attribute == null)
             return error;
-
-        var translatedDisplayName = _localizer.GetDisplayName(member?.DisplayName ?? displayName);
 
         return new ValidationError
         {
